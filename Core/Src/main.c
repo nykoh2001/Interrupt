@@ -33,6 +33,6 @@ int main(void)
 // 5. Interrupt Handler
 void EXTI0_IRQHandler(void) {
 	EXTI->PR |= 1u; // Mask line 0 as pending
-	GPIOG->BSRR |= 1u; // BSRR - BS0 = 1
+	GPIOG->BSRR = (1u << 13); // BSRR - BS13 = 1 (ft. PG13 - Green LED)
 	EXTI->PR &= ~(1u); // Reset pending to mask it as completed
 }
