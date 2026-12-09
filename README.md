@@ -1,5 +1,10 @@
 # Interrupt
 
+## 0. Intro
+Board: STM32F429I-DISC1
+[Reference Manual(RM)](https://github.com/user-attachments/files/36097117/1.RM0090-stm32f429.pdf)
+
+
 Bare-metal button-interrupt demo for the STM32F429I-DISC1. Pressing the blue
 user button (PA0) raises an EXTI interrupt, and the handler toggles the green LED
 (PG13) after software debouncing. No HAL; only CMSIS headers are used.
