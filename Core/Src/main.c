@@ -1,4 +1,5 @@
 #include "main.h"
+#include <stdio.h>
 
 int main(void)
 {
@@ -38,5 +39,12 @@ int main(void)
 void EXTI0_IRQHandler(void) {
 	// clear PR first to prevent potential re-entry to write-buffer
 	EXTI->PR = 1u; // clear line 0 pending flag
-	GPIOG->BSRR = (1u << 13); // BSRR - BS13 = 1 (ft. PG13 - Green LED)
+
+	uint8_t ODR_val = (GPIOG->ODR >> 13) & 1u;
+	if (ODR_val) {
+		GPIOG->BSRR = (1u << (16 + 13)); // BSRR - BR13 = 1
+	}
+	else {
+		GPIOG->BSRR = (1u << 13); // BSRR - BS13 = 1 (ft. PG13 - Green LED)
+	}
 }
