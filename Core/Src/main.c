@@ -2,7 +2,37 @@
 
 int main(void)
 {
+	// Button input -> Interrupt -> LED output w. Debounce
+	// PA0: Blue User Button
+	// PG13: Internal Green LED
+	// 1. Configure Clock and Button/LED GPIO
+	RCC->AHB1ENR |= (1u | (1u << 6)); // Enabling AHB1 for port A, G
+	RCC->APB2ENR |= 1u << 14; // Enabling APB2
+	GPIOG->MODER |= 1u << (2 * 13); // PG13 mode = 01 (G/P output)
+
+	// 2. SYSCFG
+	// SYSCFG_EXTICR1 -> 0b0000: PA0 -> Interrupt
+	SYSCFG->EXTICR[0] &= ~((1u << 4) - 1u);
+
+	// 3. EXTI (RM - p. 386)
+	EXTI->IMR |= 1u; // Unmask line 0
+	EXTI->RTSR |= 1u; // Rising trigger enabled for line 0
+
+
+	// 4. NVIC (RM - p.387)
+	// Enable EXTI0_IRQHandler, in position 6 - Vector Name in Startup code (l. 152)
+	NVIC_EnableIRQ(6);
+
+	// 6. Debounce
+	// TODO: Implement
   while (1)
   {
   }
+}
+
+// 5. Interrupt Handler
+void EXTI0_IRQHandler(void) {
+	EXTI->PR |= 1u; // Mask line 0 as pending
+	GPIOG->BSRR |= 1u; // BSRR - BS0 = 1
+	EXTI->PR &= ~(1u); // Reset pending to mask it as completed
 }
