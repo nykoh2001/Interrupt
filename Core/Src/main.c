@@ -8,6 +8,10 @@ int main(void)
 	// 1. Configure Clock and Button/LED GPIO
 	RCC->AHB1ENR |= (1u | (1u << 6)); // Enabling AHB1 for port A, G
 	RCC->APB2ENR |= 1u << 14; // Enabling APB2
+
+	GPIOA->MODER &= ~((1u << 2) - 1u); // PA0 mode = 00 (input)
+
+	GPIOG-> MODER &= ~(((1u << 2) - 1u) << (2 * 13));
 	GPIOG->MODER |= 1u << (2 * 13); // PG13 mode = 01 (G/P output)
 
 	// 2. SYSCFG
