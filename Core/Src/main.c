@@ -25,7 +25,7 @@ int main(void)
 
 	// 4. NVIC (RM - p.387)
 	// Enable EXTI0_IRQHandler, in position 6 - Vector Name in Startup code (l. 152)
-	NVIC_EnableIRQ(6);
+	NVIC_EnableIRQ(EXTI0_IRQn);
 
 	// 6. Debounce
 	// TODO: Implement
