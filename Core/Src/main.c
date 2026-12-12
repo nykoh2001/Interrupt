@@ -30,9 +30,11 @@ int main(void)
 	EXTI->IMR |= 1u; // Unmask line 0
 	EXTI->RTSR |= 1u; // Rising trigger enabled for line 0
 
+	// TODO: NVIC_ICPR -> clear pending
+
 
 	// 4. SysTick: 1 ms tick for debounce timing
-	SysTick_Config(SystemCoreClock / 1000u);
+	SysTick_Config(SystemCoreClock / 1000u); // tick++ for every 1ms -> decouple debouncing interval & systik load config
 
 	// 5. NVIC (RM - p.371)
 	// Enable EXTI0_IRQHandler, in position 6 - Vector Name in Startup code (l. 152)
@@ -44,6 +46,8 @@ int main(void)
 }
 
 // 6. Interrupt Handler
+// TODO: EXTI10_15Handler -> priorities when there are multiple active pending bits
+// Multiple calls or executions of multiple branches in a single call
 void EXTI0_IRQHandler(void) {
 	// clear PR first to prevent potential re-entry to write-buffer
 	EXTI->PR = 1u; // clear line 0 pending flag
